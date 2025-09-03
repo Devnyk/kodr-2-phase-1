@@ -17,6 +17,7 @@ router.post("/seller/login", authControllers.loginUser)
 // current authenticated user
 router.get("/me", authUser, authControllers.getCurrentUser)
 
+
 router.post('/logout', authControllers.logout)
 
 

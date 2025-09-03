@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './SellerRegister.css';
 import './UserRegister.css'; // reuse base auth styles
+import api from '../api/client';
 
 export default function SellerRegister() {
   const [form, setForm] = useState({
@@ -19,11 +20,29 @@ export default function SellerRegister() {
     setForm(f => ({ ...f, [name]: value }));
   }
 
-  function handleSubmit(e) {
+   async function handleSubmit(e) {
     e.preventDefault();
-    // UI only – no API logic
+
+    try {
+      const res = await api.post('/api/auth/seller/register', {
+      username: form.username,
+      email: form.email,
+      password: form.password,
+      role: 'seller',
+      fullName: { firstName: form.firstName, lastName: form.lastName }
+    }, { withCredentials: true });
+
+    console.log('Registration successful:', res.data);
+      alert('Registration successful! You can now log in.');
+      navigate('/seller/dashboard');
+    } catch (error) {
+      console.error('Registration error:', error.response?.data || error.message);
+      alert(error.response?.data?.message || 'Registration failed. Please try again.');
+    }
   }
 
+
+  
   function switchRole(nextRole) {
     if (nextRole === role) return;
     navigate(nextRole === 'seller' ? '/seller/register' : '/user/register');
