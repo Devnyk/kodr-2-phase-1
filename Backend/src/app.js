@@ -2,7 +2,9 @@ const express = require('express');
 const cookieParser = require("cookie-parser")
 const authRoutes = require("./routes/auth.routes")
 const productRoutes = require("./routes/product.routes")
+const paymentRoutes = require("./routes/payment.routes")
 const cors = require("cors")
+
 
 
 
@@ -18,7 +20,7 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser())
 
-
+app.use("/api/payments", paymentRoutes)
 app.use("/api/auth", authRoutes)
 app.use("/api/products", productRoutes)
 
